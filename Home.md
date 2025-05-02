@@ -3,10 +3,9 @@
 **성능 개선, 시스템 안정성 확보**등 단순 기능 구현을 넘어 성능 병목과 장애 상황을 적극적으로 해결하고 개선한 경험들을 Wiki에 상세히 기록했습니다.
 
 
-## 상품
-* [[성능개선] 검색어 자동완성 키워드 업데이트 Batch 성능 개선](https://github.com/2025whynot/sellect_server/wiki/%5B%EC%84%B1%EB%8A%A5%EA%B0%9C%EC%84%A0%5D-%EA%B2%80%EC%83%89%EC%96%B4-%EC%9E%90%EB%8F%99%EC%99%84%EC%84%B1-%ED%82%A4%EC%9B%8C%EB%93%9C-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-Batch-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
-* [[성능개선] 상품 검색 쿼리 튜닝](https://github.com/2025whynot/sellect_server/wiki/%5B%EC%84%B1%EB%8A%A5%EA%B0%9C%EC%84%A0%5D-%EC%83%81%ED%92%88-%EA%B2%80%EC%83%89-%EC%BF%BC%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
-* [[WHY] Full-Text 인덱스 원리](https://github.com/2025whynot/sellect_server/wiki/%5BWHY%5D-Full%E2%80%90Text-%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%9B%90%EB%A6%AC)
+## 검색
+* [[성능개선] 상품 검색 쿼리 튜닝](https://github.com/k9want/sellect-ecommerce-platform/wiki/%5B%EC%84%B1%EB%8A%A5%EA%B0%9C%EC%84%A0%5D-%EC%83%81%ED%92%88-%EA%B2%80%EC%83%89-%EC%BF%BC%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
+* [[이론] Full-Text 인덱스 원리](https://github.com/k9want/sellect-ecommerce-platform/wiki/%5B%EC%9D%B4%EB%A1%A0%5D-Full%E2%80%90Text-%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%9B%90%EB%A6%AC)
 
 ## 주문/결제
 * [[WHY] 결제가 마지막이어야 하는 이유](https://github.com/2025whynot/sellect_server/wiki/%5BWHY%5D-%EA%B2%B0%EC%A0%9C%EA%B0%80-%EB%A7%88%EC%A7%80%EB%A7%89%EC%9D%B4%EC%96%B4%EC%95%BC-%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0)
