@@ -58,98 +58,96 @@ public class ApprovePaymentV2 implements ApprovePaymentStrategy {
 
 | 테스트 케이스 | 데드락 발생 여부 | 원인 |
 | --- | --- | --- |
-| `SERIALIZABLE`만 사용 | 발생함 | SELECT 시 Next-Key Lock → UPDATE 시 X 락 필요 → 락 승격 충돌 |
+| `SERIALIZABLE`만 사용 | 발생함 | SELECT 시 Next-Key Lock → UPDATE 시 X 락 필요 → 락 충돌 |
 | `SERIALIZABLE` + `PESSIMISTIC_WRITE` | 발생함 | 처음부터 X 락을 요청하지만, 락 획득 순서가 엇갈려 데드락 발생 |
 
 ---
 
-### 데드락 발생 흐름: 락 승격 데드락,  X 락 충돌
+### 데드락 발생 흐름: 읽기 락과 쓰기 락 사이의 데드락 발생,  X 락 충돌
 
 앞서 실험 결과를 통해 각 테스트 케이스별 데드락 발생 유형을 정리했는데, 여기서는 실제 **트랜잭션 흐름**과 함께 **데드락이 발생하는 이유를 상세하게 분석하고자 합니다.**
 
-### **1) `SERIALIZABLE`만 사용한 경우: S → X 락 승격 충돌**
+### **1) `SERIALIZABLE`만 사용한 경우: S → X 락 요청 시 데드락 발생**
 
-조회 시점에는 명시적으로 락을 걸지 않았지만, SERIALIZABLE 격리 수준에서는 Next-Key Lock이 자동으로 설정됩니다. 이 락은 공유 락(S Lock)과 유사하지만, 레코드뿐 아니라 범위(갭)까지 잠그며, 이후 쓰기 작업 시에는 **X 락으로의 승격이 필요**합니다.
+조회 시점에는 명시적으로 락을 걸지 않았지만, SERIALIZABLE 격리 수준에서는 Next-Key Lock(S Lock)을 자동으로 설정합니다. 이후 동일한 트랜잭션 내에서 UPDATE가 발생하면, 기존에 획득한 공유 락 위 외에 같은 레코드에 대해 배타 락(X Lock)을 추가로 요청하게 되며, 다른 트랜잭션이 해당 레코드를 이미 공유 락으로 보유 중이라면 데드락이 발생합니다.
 
 **트랜잭션 흐름 시나리오:**
 
 ```java
 트랜잭션 A: SELECT * FROM inventory WHERE id = 10;
-           → Next-Key Lock 획득 (S 락 유사, 공유 가능)
+           → 공유 Next-Key Lock(S Lock) 획득
 
 트랜잭션 B: SELECT * FROM inventory WHERE id = 10;
-           → 동일 락 획득 (Next-Key Lock 공유)
+           → 동일 공유 Next-Key Lock 획득
 
 트랜잭션 A: UPDATE inventory SET stock = stock - 1 WHERE id = 10;
-           → X 락 요청 → B의 락 때문에 대기
+           → X Lock 요청 → B가 S Lock 보유 중이므로 대기
 
 트랜잭션 B: UPDATE inventory SET stock = stock - 1 WHERE id = 10;
-           → A의 락 때문에 대기
+           → A가 S Lock 보유 중이므로 대기
 
-→ **서로의 Next-Key Lock이 승격되지 못한 채 대기 상태**
+→ **서로의 락이 해제되기를 기다리는 순환 대기 발생**
 → **데드락 발생**
 ```
 
 **핵심 정리**
 
-- `SERIALIZABLE`에서 SELECT만 해도 Next-Key Lock이 걸리며, 이는 **공유 가능하지만 배타적 승격은 불가능**
-- UPDATE 시 X 락 필요 → 락 승격 시도 → 다른 트랜잭션이 기존 공유 락을 보유하고 있어서 대기
-- **S 락을 해제한 뒤 X 락을 요청하는 구조가 아님**
-- 결국 **서로의 승격을 기다리는 순환 대기 상태가 되어 데드락 발생**
+- `SERIALIZABLE`에서 SELECT만 해도 레코드 + 갭에 대한 공유 Next-Key Lock(S Lock) 이 설정됩니다**
+- 이후 같은 트랜잭션에서 UPDATE를 시도하면, 해당 레코드에 대해 배타적 락(X Lock) 을 새로 요청하게 됩니다.
+- 이때 다른 트랜잭션이 해당 공유 락을 보유 중이라면, 서로 락 해제를 기다리는 데드락 이 발생할 수 있습니다.
 
 ---
 
-### 2) `SERIALIZABLE` + `PESSIMISTIC_WRITE` 사용 – **X 락 충돌 데드락 [기존과 동일]**
+### 2) `SERIALIZABLE` + `PESSIMISTIC_WRITE` 사용 – **X 락 충돌에 의한 데드락**
 
-이 경우에는 SELECT 시점에서 FOR UPDATE를 사용하여 명시적으로 X 락을 먼저 획득합니다.
+이 경우에는 FOR UPDATE를 사용하여 **SELECT 시점에 이미 해당 레코드에 대한 배타적 락(X Lock)**을 명시적으로 획득합니다.
 
-락 승격 이슈는 없지만, **다건 row 접근 시 락 획득 순서가 엇갈리면 전형적인 데드락이 발생**합니다.
+하지만 기존과 같이 여러 row에 접근하는 트랜잭션 간에 락을 획득하는 순서가 엇갈릴 경우에는 상호 대기 상태로 인한 데드락이 발생할 수 있습니다.
 
 **트랜잭션 흐름 시나리오:**
 
 ```java
 트랜잭션 A: SELECT * FROM inventory WHERE id = 10 FOR UPDATE;
-           → id=10에 대해 X 락 획득
+           → id=10에 대해 X Lock 획득
 
 트랜잭션 B: SELECT * FROM inventory WHERE id = 20 FOR UPDATE;
-           → id=20에 대해 X 락 획득
+           → id=20에 대해 X Lock 획득
 
 트랜잭션 A: SELECT * FROM inventory WHERE id = 20 FOR UPDATE;
-           → B의 락 때문에 대기
+           → B의 X Lock 때문에 대기
 
 트랜잭션 B: SELECT * FROM inventory WHERE id = 10 FOR UPDATE;
-           → A의 락 때문에 대기
+           → A의 X Lock 때문에 대기
 
-→ 서로의 락을 기다리는 상태 → **데드락 발생**
+→ 서로가 상대 트랜잭션의 락 해제를 기다리며 데드락 발생 
 ```
 
 **핵심 정리**
 
-- `PESSIMISTIC_WRITE`로 명시적으로 X 락을 획득하여 **락 승격 데드락은 방지**
-- 하지만 **락 획득 순서를 정하지 않으면 X 락 간 교차 충돌**로 데드락이 발생할 수 있음
-- 특히 여러 상품을 동시에 처리하는 경우, 각 트랜잭션의 접근 순서가 다르면 빈번히 발생
+- PESSIMISTIC_WRITE를 통해 처음부터 X 락을 획득하므로 SELECT → UPDATE 시 락 모드 변경 이슈는 없음
+- 하지만 여러 row에 접근할 경우, 트랜잭션 간 락 획득 순서가 엇갈리면 기존과 같이 데드락 발생 가능
 
 ---
 
 ### `SERIALIZABLE` 격리 수준에 대한 오해와 실제 동작
 
-테스트를 진행하며 가장 크게 오해햇던 부분은 다음과 같습니다.
+테스트를 진행하며 가장 크게 오해했던 부분은 다음과 같습니다.
 
 > "SERIALIZABLE은 트랜잭션을 순차적으로 하나씩 실행시켜 데드락이 발생하지 않도록 만든다."
 >
 
 하지만 이는 **MySQL InnoDB의 실제 동작 방식과는 다릅니다.**
 
-MySQL에서의 `SERIALIZABLE`은 트랜잭션을 순차적으로 실행하는 것이 아니라, **락 기반 병렬 처리 구조를 통해 마치 직렬로 실행되는 것처럼 보장**합니다.
+MySQL에서의 `SERIALIZABLE`은 트랜잭션을 순차적으로 실행하는 것이 아니라, **락 기반 병렬 처리 구조를 통해 논리적으로 직렬로 실행되는 것처럼 보장**합니다.
 
 아래는 당시의 오해와 실제 동작을 비교한 표입니다:
 
 | 항목 | 오해 | 실제 (MySQL InnoDB 기준) |
 | --- | --- | --- |
-| 트랜잭션 처리 방식 | 트랜잭션을 순차적으로 실행 (직렬화) | 병렬 실행되며, 충돌은 락 기반 제어 |
+| 트랜잭션 처리 방식 | 트랜잭션을 순차적으로 실행 (직렬화) | 병렬 실행되며, 충돌은 **Next-Key Lock 등 락 기반 메커니즘**으로 제어 |
 | SELECT 시 락 | 공유락(S Lock) | **Next-Key Lock** (레코드 + 갭 포함) |
-| 팬텀 리드 방지 | 고려하지 않았음… | Next-Key Lock으로만 방지 가능 |
-| SELECT 후 UPDATE | SELECT로 락 잡았으니 안전 | X 락 승격 필요 → 다른 트랜잭션과 충돌 시 데드락 발생 가능 |
+| 팬텀 리드 방지 | 고려하지 않았음… | **Next-Key Lock**으로 팬텀 리드 방지 |
+| SELECT 후 UPDATE | SELECT에서 락을 잡았기 때문에 이후 UPDATE가 안전하다고 판단함 | **추가적인 X 락 요청 시 충돌** → 타 트랜잭션과 교착 상태로 **데드락 발생 가능성 존재** |
 
 ---
 
