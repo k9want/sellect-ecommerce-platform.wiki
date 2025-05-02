@@ -359,7 +359,3 @@ MySQL의 데드락 처리 방식은 내부적으로 `undo log`를 기반으로 *
 
 - `SERIALIZABLE`이나 락 정렬 방식은 **과도한 성능 저하나 병목을 유발할 수 있고**,
 - 반면, **재시도 기반 회복 전략은 최소한의 코드 수정으로 실질적인 안정성을 확보**할 수 있다는 점에서 가장 적합했습니다.
-
-> 📌 해당 추가적인 성능 개선에 대한 해결 과정은
-> **다음 글에서 자세히 다룰 예정입니다.** <br/>
-> [[성능개선] 결제 시스템 장애 해결기 - 3. 분산 락의 한계와 Redis 기반 재고 관리를 통한 성능 개선](https://github.com/2025whynot/sellect_server/wiki/%5B%EC%84%B1%EB%8A%A5%EA%B0%9C%EC%84%A0%5D-%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%9E%A5%EC%95%A0-%ED%95%B4%EA%B2%B0%EA%B8%B0-%E2%80%90-3.-%EB%B6%84%EC%82%B0-%EB%9D%BD%EC%9D%98-%ED%95%9C%EA%B3%84%EC%99%80-Redis-%EA%B8%B0%EB%B0%98-%EC%9E%AC%EA%B3%A0-%EA%B4%80%EB%A6%AC%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0) <br>
