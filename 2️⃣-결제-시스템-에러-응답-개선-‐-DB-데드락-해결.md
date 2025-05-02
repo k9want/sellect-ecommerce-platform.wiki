@@ -86,13 +86,13 @@ public class ApprovePaymentV2 implements ApprovePaymentStrategy {
 트랜잭션 B: UPDATE inventory SET stock = stock - 1 WHERE id = 10;
            → A가 S Lock 보유 중이므로 대기
 
-→ **서로의 락이 해제되기를 기다리는 순환 대기 발생**
-→ **데드락 발생**
+→ 서로의 락이 해제되기를 기다리는 순환 대기 발생
+→ 데드락 발생
 ```
 
 **핵심 정리**
 
-- `SERIALIZABLE`에서 SELECT만 해도 레코드 + 갭에 대한 공유 Next-Key Lock(S Lock) 이 설정됩니다**
+- `SERIALIZABLE`에서 SELECT만 해도 레코드 + 갭에 대한 공유 Next-Key Lock(S Lock) 이 설정됩니다.
 - 이후 같은 트랜잭션에서 UPDATE를 시도하면, 해당 레코드에 대해 배타적 락(X Lock) 을 새로 요청하게 됩니다.
 - 이때 다른 트랜잭션이 해당 공유 락을 보유 중이라면, 서로 락 해제를 기다리는 데드락 이 발생할 수 있습니다.
 
@@ -100,7 +100,7 @@ public class ApprovePaymentV2 implements ApprovePaymentStrategy {
 
 ### 2) `SERIALIZABLE` + `PESSIMISTIC_WRITE` 사용 – **X 락 충돌에 의한 데드락**
 
-이 경우에는 FOR UPDATE를 사용하여 **SELECT 시점에 이미 해당 레코드에 대한 배타적 락(X Lock)**을 명시적으로 획득합니다.
+이 경우에는 FOR UPDATE를 사용하여 SELECT 시점에 이미 해당 레코드에 대한 배타적 락(X Lock)을 명시적으로 획득합니다.
 
 하지만 기존과 같이 여러 row에 접근하는 트랜잭션 간에 락을 획득하는 순서가 엇갈릴 경우에는 상호 대기 상태로 인한 데드락이 발생할 수 있습니다.
 
