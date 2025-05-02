@@ -4,20 +4,18 @@
 
 
 #### **개선사항**
-**검색**
-* [[성능개선] 상품 검색 쿼리 튜닝](https://github.com/k9want/sellect-ecommerce-platform/wiki/%5B%EC%84%B1%EB%8A%A5%EA%B0%9C%EC%84%A0%5D-%EC%83%81%ED%92%88-%EA%B2%80%EC%83%89-%EC%BF%BC%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
-* [[이론] Full-Text 인덱스 원리](https://github.com/k9want/sellect-ecommerce-platform/wiki/%5B%EC%9D%B4%EB%A1%A0%5D-Full%E2%80%90Text-%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%9B%90%EB%A6%AC)
-
 **주문/결제**
-* [결제가 마지막이어야 하는 이유](https://github.com/k9want/sellect-ecommerce-platform/wiki/%5B%EA%B3%A0%EB%AF%BC%5D-%EA%B2%B0%EC%A0%9C%EA%B0%80-%EB%A7%88%EC%A7%80%EB%A7%89%EC%9D%B4%EC%96%B4%EC%95%BC-%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0)
 * [1️⃣ 애플리케이션 구조 개선 ‐ 서비스 간 강결합 구조와 동기 처리 방식 개선](https://github.com/k9want/sellect-ecommerce-platform/wiki/%5B%EC%84%B1%EB%8A%A5%EA%B0%9C%EC%84%A0%5D-1%EF%B8%8F%E2%83%A3-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0-%E2%80%90-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B0%84-%EA%B0%95%EA%B2%B0%ED%95%A9-%EA%B5%AC%EC%A1%B0%EC%99%80-%EB%8F%99%EA%B8%B0-%EC%B2%98%EB%A6%AC-%EB%B0%A9%EC%8B%9D-%EA%B0%9C%EC%84%A0) <br>
 * [2️⃣ 결제 시스템 에러 응답 개선 ‐ DB 데드락 해결](https://github.com/k9want/sellect-ecommerce-platform/wiki/2%EF%B8%8F%E2%83%A3-%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%97%90%EB%9F%AC-%EC%9D%91%EB%8B%B5-%EA%B0%9C%EC%84%A0-%E2%80%90-DB-%EB%8D%B0%EB%93%9C%EB%9D%BD-%ED%95%B4%EA%B2%B0) <br>
 * [3️⃣ 결제 시스템 2차 추가 성능 개선 ‐ Redis 기반 Lock Free 구조 도입](https://github.com/k9want/sellect-ecommerce-platform/wiki/3%EF%B8%8F%E2%83%A3-%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-2%EC%B0%A8-%EC%B6%94%EA%B0%80-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0-%E2%80%90-Redis-%EA%B8%B0%EB%B0%98-Lock-Free-%EA%B5%AC%EC%A1%B0-%EB%8F%84%EC%9E%85) <br>
 
+**검색**
+* [검색 쿼리 성능 개선](https://github.com/k9want/sellect-ecommerce-platform/wiki/%EA%B2%80%EC%83%89-%EC%BF%BC%EB%A6%AC-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
 
-쿠폰
-* [[성능개선] 선착순 쿠폰 성능 개선](https://github.com/2025whynot/sellect_server/wiki/%5B%EC%84%B1%EB%8A%A5%EA%B0%9C%EC%84%A0%5D-%EC%84%A0%EC%B0%A9%EC%88%9C-%EC%BF%A0%ED%8F%B0-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0) <br>
-* [[트러블슈팅] 선착순 쿠폰 다운로드 중 연결 유실](https://github.com/2025whynot/sellect_server/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-%EC%84%A0%EC%B0%A9%EC%88%9C-%EC%BF%A0%ED%8F%B0-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-%EC%A4%91-%EC%97%B0%EA%B2%B0-%EC%9C%A0%EC%8B%A4) <br>
-* [[WHY] Tomcat과 TCP Backlog](https://github.com/2025whynot/sellect_server/wiki/%5BWHY%5D-Tomcat%EA%B3%BC-TCP-Backlog) <br>
 
+#### **트러블 슈팅**
+
+#### **기타**
+* [결제가 마지막이어야 하는 이유](https://github.com/k9want/sellect-ecommerce-platform/wiki/%5B%EA%B3%A0%EB%AF%BC%5D-%EA%B2%B0%EC%A0%9C%EA%B0%80-%EB%A7%88%EC%A7%80%EB%A7%89%EC%9D%B4%EC%96%B4%EC%95%BC-%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0)
+* [Full-Text 인덱스 원리](https://github.com/k9want/sellect-ecommerce-platform/wiki/%5B%EC%9D%B4%EB%A1%A0%5D-Full%E2%80%90Text-%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%9B%90%EB%A6%AC)
 
