@@ -303,7 +303,8 @@ public void approvePayment(Long pid, String token) {
     
 
 ### 성능 테스트 전/후 결과 비교 그래프
-![개선1차](https://github.com/user-attachments/assets/4c023079-16c2-479f-8e97-4309ddca443c)
+
+![개선 1차 비교](https://github.com/user-attachments/assets/7b553869-9a6b-4df1-bee7-8e949eaa606c)
 
 
 - 평균 응답 시간 (mean) 기준
