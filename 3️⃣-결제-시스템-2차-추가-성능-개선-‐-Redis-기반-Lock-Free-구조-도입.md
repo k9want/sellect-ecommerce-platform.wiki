@@ -283,7 +283,8 @@ DB 락 충돌 없이 데드락 리스크 없이 더 빠르고 안정적인 응�
 기존 DB 비관적 락(재시도 로직 포함) 방식과,
 Redis를 활용한 재고 관리 방식의 성능을 비교하면 다음과 같습니다:
 
-![2차 성능 개선](https://github.com/user-attachments/assets/4f2b139f-6215-45de-9ee5-4c6a8cfac530)
+![2차 개선 비교](https://github.com/user-attachments/assets/6d67aa4c-9ae5-4cb2-98ef-2edae90ad573)
+
 
 - **평균 응답 시간(mean)** 기준: `33ms → 17ms`, 약 **48.5% 감소**
 - **p95 구간 응답 시간**: `65ms → 21ms`, 약 **67% 단축**
