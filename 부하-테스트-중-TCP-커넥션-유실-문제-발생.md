@@ -43,7 +43,7 @@
 
 ## 왜 문제가 해결된걸까??
 
-Tomcat의 NIO 커넥터 동작 방식을 파악해봄 ([자세한 내용은 이 글을 참고](https://github.com/2025whynot/sellect_server/wiki/%5BWHY%5D-Tomcat%EA%B3%BC-TCP-Backlog))
+Tomcat의 NIO 커넥터 동작 방식을 파악해봄 ([자세한 내용은 이 글을 참고](https://github.com/k9want/sellect-ecommerce-platform/wiki/Tomcat%EA%B3%BC-TCP-Backlog))
 
 ### 톰캣에서 어떻게 네트워크 요청을 받을까?
 
